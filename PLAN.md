@@ -38,7 +38,7 @@ Local API and React UI for onboarding, catalog/suite organization, run and evide
 
 ## M5 — delivery
 
-Status: local clean install, independent fresh-copy install, lint, typecheck, unit, regression grader, cancellation, scoped retention and restricted CI evidence export pass. The Windows GitHub Actions run is pending; Linux execution is no longer a release gate. There is no database migration to exercise yet.
+Status: local clean install, independent fresh-copy install, lint, typecheck, unit, regression grader, cancellation, scoped retention and restricted CI evidence export pass. Windows GitHub Actions passed its standard gates from a remote checkout; production push regression is configured for the next run. Linux execution is no longer a release gate. There is no database migration to exercise yet.
 
 Windows CI, fresh-copy checks, cancellation, retention/redaction, migration/backups and version upgrade instructions.
 
@@ -61,3 +61,4 @@ Windows CI, fresh-copy checks, cancellation, retention/redaction, migration/back
 - Linux execution remains unverified locally: `wsl --list --quiet` returned `Wsl/E_ACCESSDENIED`, and Docker CLI was present but no daemon was available (`docker info` could not connect). GitHub Actions has not run because these workspace changes are not published.
 - Owner narrowed the required release platform to Windows. The workflow now has one Windows job with install, lint, typecheck, unit, catalog collection, alpha/beta smoke and API runs, fault evaluation, dashboard browser tests, optional full regression, and restricted evidence upload. `npm run dashboard:test` passed 3/3 locally with server lifecycle controlled by the script. Remote Actions verification follows publication to the default `main` branch, which is the repository's only branch.
 - First Windows Actions run for commit `03399c5` reached unit tests and failed because the retention fixture tried to create a child of the ignored `.qa-artifacts` directory before creating its parent on a fresh checkout. The fixture now creates its parent. `npm run verify:fresh` passed again from an independent copy; a new Actions run will verify the correction remotely.
+- Windows Actions run [#2](https://github.com/mst1923/ai-qa-agent/actions/runs/51668738609) for `b4bb3fe` passed install, lint, typecheck, 14 unit tests, dashboard build, bundled Chromium installation, both catalogs, alpha UI/API, beta UI, seeded-fault evaluation, dashboard browser tests, and restricted evidence upload. The artifact `qa-windows-evidence` was retained for seven days. The production push policy now includes both regression suites; local alpha 5/5 and beta 2/2 passed before publication.
