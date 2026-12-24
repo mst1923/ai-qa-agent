@@ -1,0 +1,11 @@
+{
+  "appId": "demo-beta",
+  "strategy": "Keep the content-like note flow thin in UI and verify data persistence through the API. No auth behavior is specified for this fixture.",
+  "smokeRationale": "BETA-UI-001 checks the only critical visitor flow without adding API setup.",
+  "rows": [
+    {"id":"BETA-UI-001","feature":"notes","requirement":"BETA-REQ-1","role":"guest","risk":"Note entry lost","severity":"critical","layer":"ui","scenario":"Create a note from the UI","preconditions":["Local demo running"],"steps":["Open notes","Enter unique title","Submit"],"expected":["Note appears in Items list"],"data":"Unique synthetic title","status":"covered","provenance":"requirements/demo.md BETA-REQ-1"},
+    {"id":"BETA-API-001","feature":"items API","requirement":"BETA-REQ-2","role":"guest","risk":"API state mismatch","severity":"high","layer":"api","scenario":"Create and read a note","preconditions":["Local demo running"],"steps":["POST unique title","GET items"],"expected":["201 with ID and title","GET includes created note"],"data":"Unique synthetic title","status":"covered","provenance":"requirements/demo.md BETA-REQ-2"},
+    {"id":"BETA-API-002","feature":"items API","requirement":"BETA-REQ-2","role":"guest","risk":"Invalid data accepted","severity":"medium","layer":"api","scenario":"Reject empty note title","preconditions":["Local demo running"],"steps":["POST empty title"],"expected":["400 validation response"],"data":"Empty string","status":"proposed","provenance":"requirements/demo.md BETA-REQ-2; boundary case"},
+    {"id":"BETA-UI-002","feature":"notes","requirement":"BETA-REQ-1","role":"guest","risk":"Generated note flow lacks a visible assertion","severity":"medium","layer":"ui","scenario":"Create a note from a reviewed structured workflow","preconditions":["Local demo running"],"steps":["Open notes","Enter a synthetic title","Submit"],"expected":["The submitted note is visible in the list"],"data":"Synthetic workflow title","status":"proposed","provenance":"requirements/demo.md BETA-REQ-1; structured workflow draft"}
+  ]
+}

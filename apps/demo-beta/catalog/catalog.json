@@ -1,0 +1,7 @@
+{
+  "cases": [
+    {"id":"BETA-UI-001","file":"tests/e2e/notes/create.spec.ts","title":"Create a note from the UI","feature":"notes","priority":"critical","risk":"Note entry lost","requirements":["BETA-REQ-1"],"tags":["@smoke","@regression","@feature-notes"],"roles":["guest"],"projects":["chromium"]},
+    {"id":"BETA-API-001","file":"tests/api/items/create.spec.ts","title":"Create and read a note via API","feature":"items API","priority":"high","risk":"API state mismatch","requirements":["BETA-REQ-2"],"tags":["@api","@regression"],"roles":["guest"],"projects":["api"]}
+  ],
+  "suites": {"smoke":["BETA-UI-001"],"api":["BETA-API-001"],"regression":["BETA-UI-001","BETA-API-001"]}
+}

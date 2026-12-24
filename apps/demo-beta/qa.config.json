@@ -1,0 +1,16 @@
+{
+  "id": "demo-beta",
+  "name": "Beta Notes",
+  "environments": {"local": {
+    "baseURL": "http://127.0.0.1:4102",
+    "apiBaseURL": "http://127.0.0.1:4102",
+    "allowedOrigins": ["http://127.0.0.1:4102"],
+    "identityProviderOrigins": [],
+    "allowDestructiveActions": false
+  }},
+  "browsers": ["chromium"],
+  "auth": {"strategy": "none", "roles": ["guest"]},
+  "criticalFlows": ["create-note"],
+  "maxDiscoveryPages": 10,
+  "maxRunMinutes": 2
+}

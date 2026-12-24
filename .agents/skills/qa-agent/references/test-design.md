@@ -1,0 +1,5 @@
+# Test design
+
+Map risk and requirements to stable case IDs. Prefer the smallest useful smoke suite. Use role and label locators, independent synthetic data, web-first assertions and explicit expected results from approved requirements. Keep one canonical executable spec per case. Validate collection and run before promotion. Preserve failures from seeded defects.
+
+For a proposed UI coverage row on a controlled local demo, create a typed workflow draft with `goto`, `fill`, `click` and `assertVisible` steps. Save through the dashboard Workflow view or `qa workflow save --file <json>`. Use `qa workflow preview --app <id> --id <case-id>` to inspect the exact generated TypeScript and fingerprint, then `qa workflow validate` for isolated execution. Approve only the reviewed fingerprint with `qa workflow approve --app <id> --id <case-id> --fingerprint <sha256> --reviewed`. Approval adds the canonical test and updates the catalog and coverage row. Run the accepted case by ID afterward. Validation and approval are currently limited to local demo apps; other app tests require a separately authorized execution path.

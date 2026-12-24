@@ -1,0 +1,44 @@
+{
+  "name": "ai-qa-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "qa": "tsx packages/cli/src/index.ts",
+    "demo": "tsx demo/server.ts",
+    "typecheck": "tsc --noEmit",
+    "unit": "vitest run packages --exclude **/*.spec.ts",
+    "lint": "eslint packages demo apps evals templates --ext .ts,.tsx",
+    "test": "npm run unit && npm run qa -- run --app demo-alpha --env local --suite smoke",
+    "playwright": "playwright",
+    "dashboard:build": "vite build packages/dashboard",
+    "dashboard:serve": "tsx packages/server/src/index.ts",
+    "dashboard": "npm run dashboard:build && npm run dashboard:serve",
+    "dashboard:test": "tsx evals/dashboard-ci.ts",
+    "eval": "tsx evals/regression.ts",
+    "evidence:export": "tsx evals/export-evidence.ts",
+    "verify:fresh": "tsx evals/fresh-copy.ts"
+  },
+  "dependencies": {
+    "@playwright/test": "1.66.1",
+    "jose": "^6.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

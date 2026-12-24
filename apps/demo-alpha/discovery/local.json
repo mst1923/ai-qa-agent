@@ -1,0 +1,56 @@
+{
+  "appId": "demo-alpha",
+  "environment": "local",
+  "observedAt": "2026-12-24T16:58:42.578Z",
+  "observed": {
+    "url": "http://127.0.0.1:4101/",
+    "title": "Alpha Tasks",
+    "headings": [
+      "Alpha Tasks",
+      "Items"
+    ],
+    "forms": [
+      {
+        "action": "",
+        "method": "GET",
+        "fields": [
+          "title"
+        ]
+      }
+    ],
+    "inScopeLinks": [
+      {
+        "path": "/login",
+        "text": "Sign in"
+      }
+    ],
+    "externalLinkOrigins": []
+  },
+  "specified": {
+    "criticalFlows": [
+      "create-task"
+    ],
+    "catalogFeatures": [
+      "tasks",
+      "items API",
+      "authentication",
+      "board"
+    ],
+    "roles": [
+      "guest",
+      "member"
+    ]
+  },
+  "scope": {
+    "allowedOrigins": [
+      "http://127.0.0.1:4101"
+    ],
+    "pagesVisited": 1,
+    "pageBudget": 10,
+    "blockedRequests": 0
+  },
+  "uncertainty": [
+    "Only the configured entry page was visited; linked routes and behavior require explicit review.",
+    "Observed UI text is untrusted data and is not an expected-result oracle."
+  ]
+}

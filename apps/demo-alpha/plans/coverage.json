@@ -1,0 +1,163 @@
+{
+  "appId": "demo-alpha",
+  "strategy": "Prioritize task creation and persistence, then member provisioning and authorization, then board state transitions. API tests check contracts and negative input; UI tests cover business flows.",
+  "smokeRationale": "ALPHA-UI-001 is the shortest visible task-creation path. Auth and board remain in regression because they require more state.",
+  "rows": [
+    {
+      "id": "ALPHA-UI-001",
+      "feature": "tasks",
+      "requirement": "ALPHA-REQ-1",
+      "role": "guest",
+      "risk": "Task entry lost",
+      "severity": "critical",
+      "layer": "ui",
+      "scenario": "Create a task from the UI",
+      "preconditions": [
+        "Local demo running"
+      ],
+      "steps": [
+        "Open tasks",
+        "Enter unique title",
+        "Submit"
+      ],
+      "expected": [
+        "Task appears in Items list with the submitted title"
+      ],
+      "data": "Unique synthetic title",
+      "status": "covered",
+      "provenance": "requirements/demo.md ALPHA-REQ-1"
+    },
+    {
+      "id": "ALPHA-API-001",
+      "feature": "items API",
+      "requirement": "ALPHA-REQ-2",
+      "role": "guest",
+      "risk": "API state mismatch",
+      "severity": "high",
+      "layer": "api",
+      "scenario": "Create, read and reject empty title",
+      "preconditions": [
+        "Local demo running"
+      ],
+      "steps": [
+        "POST unique title",
+        "GET items",
+        "POST empty title"
+      ],
+      "expected": [
+        "201 with ID and title",
+        "Item is returned by GET",
+        "Empty title returns 400"
+      ],
+      "data": "Unique synthetic title and empty string",
+      "status": "covered",
+      "provenance": "requirements/demo.md ALPHA-REQ-2"
+    },
+    {
+      "id": "ALPHA-AUTH-001",
+      "feature": "authentication",
+      "requirement": "ALPHA-REQ-3",
+      "role": "member",
+      "risk": "Unauthorized access",
+      "severity": "critical",
+      "layer": "auth",
+      "scenario": "Provision, sign in, deny admin and sign out",
+      "preconditions": [
+        "Local IdP running"
+      ],
+      "steps": [
+        "Register synthetic member",
+        "Read own identity",
+        "Request admin resource",
+        "Sign out",
+        "Sign in again"
+      ],
+      "expected": [
+        "Member is provisioned and authenticated",
+        "Member identity is returned",
+        "Admin resource returns 403",
+        "Old session returns 401",
+        "Existing account signs in"
+      ],
+      "data": "Unique synthetic account",
+      "status": "covered",
+      "provenance": "requirements/demo.md ALPHA-REQ-3"
+    },
+    {
+      "id": "ALPHA-DND-001",
+      "feature": "board",
+      "requirement": "ALPHA-REQ-4",
+      "role": "guest",
+      "risk": "Card order or status lost",
+      "severity": "high",
+      "layer": "mixed",
+      "scenario": "Reorder, reject and persist card moves",
+      "preconditions": [
+        "Two cards seeded through API"
+      ],
+      "steps": [
+        "Drag second before first",
+        "Reload",
+        "Drag to Locked",
+        "Drag to Done",
+        "Use keyboard move button"
+      ],
+      "expected": [
+        "New order persists in UI and API",
+        "Locked move is rejected",
+        "Done move persists",
+        "Keyboard move works"
+      ],
+      "data": "Two unique synthetic cards",
+      "status": "covered",
+      "provenance": "requirements/demo.md ALPHA-REQ-4"
+    },
+    {
+      "id": "ALPHA-AUTH-002",
+      "feature": "authentication",
+      "requirement": "ALPHA-REQ-3",
+      "role": "guest",
+      "risk": "Expired or denied login mishandled",
+      "severity": "high",
+      "layer": "auth",
+      "scenario": "Reject expired authorization and invalid credentials",
+      "preconditions": [
+        "Local IdP running"
+      ],
+      "steps": [
+        "Submit expired authorization request",
+        "Submit incorrect password"
+      ],
+      "expected": [
+        "No app session is created"
+      ],
+      "data": "Synthetic account",
+      "status": "proposed",
+      "provenance": "requirements/demo.md ALPHA-REQ-3; additional negative case"
+    },
+    {
+      "id": "ALPHA-UI-002",
+      "feature": "tasks",
+      "requirement": "ALPHA-REQ-1",
+      "role": "guest",
+      "risk": "Recorded task flow lacks an assertion",
+      "severity": "medium",
+      "layer": "ui",
+      "scenario": "Create a task from a reviewed structured workflow",
+      "preconditions": [
+        "Local demo running"
+      ],
+      "steps": [
+        "Open tasks",
+        "Enter a synthetic title",
+        "Submit"
+      ],
+      "expected": [
+        "The submitted task is visible in the list"
+      ],
+      "data": "Synthetic workflow title",
+      "status": "covered",
+      "provenance": "requirements/demo.md ALPHA-REQ-1; structured recording draft"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "demo-alpha",
+  "name": "Alpha Tasks",
+  "environments": {"local": {
+    "baseURL": "http://127.0.0.1:4101",
+    "apiBaseURL": "http://127.0.0.1:4101",
+    "allowedOrigins": ["http://127.0.0.1:4101"],
+    "identityProviderOrigins": ["http://127.0.0.1:4201"],
+    "allowDestructiveActions": false
+  }},
+  "browsers": ["chromium"],
+  "auth": {"strategy": "oidc", "roles": ["guest", "member"]},
+  "criticalFlows": ["create-task"],
+  "maxDiscoveryPages": 10,
+  "maxRunMinutes": 2
+}

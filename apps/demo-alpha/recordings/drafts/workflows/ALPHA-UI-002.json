@@ -1,0 +1,14 @@
+{
+  "appId": "demo-alpha",
+  "environment": "local",
+  "id": "ALPHA-UI-002",
+  "title": "Create a task from a reviewed structured workflow",
+  "suite": "regression",
+  "tags": ["@regression", "@feature-tasks"],
+  "steps": [
+    {"kind": "goto", "path": "/"},
+    {"kind": "fill", "name": "Title", "value": "Synthetic workflow item"},
+    {"kind": "click", "role": "button", "name": "Add item"},
+    {"kind": "assertVisible", "role": "listitem", "name": "Synthetic workflow item"}
+  ]
+}

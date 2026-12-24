@@ -1,0 +1,11 @@
+node_modules/
+.npm-cache/
+.qa-artifacts/
+playwright-report/
+test-results/
+.env
+*.storageState.json
+apps/*/recordings/raw/
+*.log
+packages/dashboard/dist/
+dashboard.log

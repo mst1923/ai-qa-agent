@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "id": "ALPHA-UI-001",
+      "file": "tests/e2e/tasks/create.spec.ts",
+      "title": "Create a task from the UI",
+      "feature": "tasks",
+      "priority": "critical",
+      "risk": "Task entry lost",
+      "requirements": [
+        "ALPHA-REQ-1"
+      ],
+      "tags": [
+        "@smoke",
+        "@regression",
+        "@feature-tasks"
+      ],
+      "roles": [
+        "guest"
+      ],
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "ALPHA-API-001",
+      "file": "tests/api/items/create.spec.ts",
+      "title": "Create and read a task via API",
+      "feature": "items API",
+      "priority": "high",
+      "risk": "API state mismatch",
+      "requirements": [
+        "ALPHA-REQ-2"
+      ],
+      "tags": [
+        "@api",
+        "@regression"
+      ],
+      "roles": [
+        "guest"
+      ],
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "ALPHA-AUTH-001",
+      "file": "tests/e2e/auth/oidc.spec.ts",
+      "title": "Provision, sign in, deny admin and sign out",
+      "feature": "authentication",
+      "priority": "critical",
+      "risk": "Unauthorized access",
+      "requirements": [
+        "ALPHA-REQ-3"
+      ],
+      "tags": [
+        "@auth",
+        "@regression",
+        "@critical"
+      ],
+      "roles": [
+        "guest",
+        "member"
+      ],
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "ALPHA-DND-001",
+      "file": "tests/e2e/board/drag.spec.ts",
+      "title": "Reorder, reject and persist card moves",
+      "feature": "board",
+      "priority": "high",
+      "risk": "Card order or status lost",
+      "requirements": [
+        "ALPHA-REQ-4"
+      ],
+      "tags": [
+        "@regression",
+        "@feature-board"
+      ],
+      "roles": [
+        "guest"
+      ],
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "ALPHA-UI-002",
+      "file": "tests/e2e/generated/alpha-ui-002.spec.ts",
+      "title": "Create a task from a reviewed structured workflow",
+      "feature": "tasks",
+      "priority": "medium",
+      "risk": "Recorded task flow lacks an assertion",
+      "requirements": [
+        "ALPHA-REQ-1"
+      ],
+      "tags": [
+        "@regression",
+        "@feature-tasks"
+      ],
+      "roles": [
+        "guest"
+      ],
+      "projects": [
+        "chromium"
+      ]
+    }
+  ],
+  "suites": {
+    "smoke": [
+      "ALPHA-UI-001"
+    ],
+    "api": [
+      "ALPHA-API-001"
+    ],
+    "auth": [
+      "ALPHA-AUTH-001"
+    ],
+    "interaction": [
+      "ALPHA-DND-001"
+    ],
+    "regression": [
+      "ALPHA-UI-001",
+      "ALPHA-API-001",
+      "ALPHA-AUTH-001",
+      "ALPHA-DND-001",
+      "ALPHA-UI-002"
+    ]
+  }
+}
