@@ -23,6 +23,7 @@ describe('artifact retention', () => {
     const appId = `retention-${randomBytes(4).toString('hex')}`;
     const root = join(ROOT, '.qa-artifacts'); const appRoot = join(root, appId);
     const oldRun = randomUUID(); const freshRun = randomUUID();
+    await mkdir(root, {recursive: true});
     await mkdir(appRoot, {recursive: false});
     try {
       for (const [runId, daysOld] of [[oldRun, 60], [freshRun, 1]] as const) {
