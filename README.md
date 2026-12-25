@@ -57,6 +57,8 @@ npm run evidence:export
 npm run verify:fresh
 npm run dashboard:test
 npm run eval:agents
+npm run eval:mcp
+npm run eval:native-planner
 npm run dashboard
 ```
 
@@ -84,6 +86,10 @@ The dashboard binds only to `127.0.0.1:4173`, checks Host and Origin, and requir
 Current limits: no general OpenAPI importer, GraphQL adapter, SAML provider, or dashboard team SSO. Typed workflow validation and approval currently support only the controlled local demo apps. Codegen constructs outside the supported subset require manual review and a custom test. The operator reported headed codegen and manual state capture verified on an interactive Windows desktop. Windows GitHub Actions has passed the standard gates from a remote checkout; production pushes also run both regression suites. Linux execution is outside the requested release gate. `verify:fresh` has passed from an independent local copy with an offline lockfile install. Local artifacts are pruned only by the explicit preview/apply command. CI uploads only allowlisted run summaries from `.qa-artifacts/ci-export`, without raw traces, screenshots, headers or failure bodies. The generated Playwright agents live in `.codex/agents`; repository policy lives separately in `AGENTS.md` and the `qa-agent` skill. Never accept a healer skip or weakened assertion solely to make a run pass.
 
 `npm run eval:agents` is an explicit, local model evaluation requiring a logged-in Codex CLI (`codex login`). It makes five bounded role calls across the two demos, with isolated read-only workspaces, structured output, no subagents or web search, a two-minute limit per call, and a reject-on-tool-use rule. The grader checks grounded plans, typed workflows, actual isolated Playwright passes, the alpha seeded defect, healer diagnosis, and unchanged accepted files. It writes its summary to ignored `.qa-artifacts/agent-eval`. The normal `npm run eval` remains deterministic and does not invoke a model. The live evaluation passed all five roles on the controlled demos after the generator step contract and planner response schema were clarified. The seeded alpha defect caused the generated assertion to fail as intended. The harness restores tracked draft JSON files after each run; model output and Playwright evidence remain in ignored artifacts.
+
+`npm run eval:mcp` exercises the installed Playwright Test MCP server against an isolated Alpha Tasks workspace. It checks planner and generator setup, page snapshot, the registered-origin boundary, plan and test writes within the isolated directory, and execution of that scoped test. It starts and stops the local demo server and leaves a summary under ignored `.qa-artifacts/native-mcp`. Use `QA_BROWSER_CHANNEL=chrome` on this machine. CI uses its installed bundled Chromium. This deterministic check does not invoke Codex custom agents; their live MCP behavior remains a separate gate. [Current Codex custom agents inherit MCP configuration from the parent session](https://learn.chatgpt.com/docs/agent-configuration/subagents), so the generated agent TOML files alone do not enable it.
+
+`npm run eval:native-planner` is the opt-in live custom-agent probe. It requires the signed-in Codex CLI and a working browser. The script creates an ignored isolated workspace, configures the parent Codex session with only the planner's MCP tools, starts the registered local demo, and asks the generated `playwright_test_planner` agent to save a grounded draft. It checks the plan and accepted source hashes, saves Codex events for agent identity review, then stops the demo. Run `npm run eval:native-planner -- --prepare-only` to validate configuration without model calls. The live agent invocation and event review have not yet been completed; generator and healer custom-agent invocation remain pending.
 
 ## Codex workflow
 

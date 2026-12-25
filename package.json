@@ -20,6 +20,8 @@
     "dashboard:test": "tsx evals/dashboard-ci.ts",
     "eval": "tsx evals/regression.ts",
     "eval:agents": "tsx evals/agent-behavior.ts",
+    "eval:mcp": "tsx evals/native-mcp.ts",
+    "eval:native-planner": "tsx evals/native-planner.ts",
     "evidence:export": "tsx evals/export-evidence.ts",
     "verify:fresh": "tsx evals/fresh-copy.ts"
   },

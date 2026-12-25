@@ -38,6 +38,7 @@ jobs:
       - run: npm run qa -- run --app demo-alpha --env local --suite api --project api
       - run: npm run qa -- run --app demo-beta --env local --suite smoke
       - run: npm run eval
+      - run: npm run eval:mcp
       - if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.full_regression)
         run: npm run qa -- run --app demo-alpha --env local --suite regression
       - if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.full_regression)
