@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import { chromium } from '@playwright/test';
-import { appDir, createApp, importRecording, loadApp, loadCatalog, loadCoveragePlan, saveWorkflow, validateCatalogFiles, ROOT } from '../../core/src/index.js';
+import { appDir, convertImportedRecording, createApp, importRecording, loadApp, loadCatalog, loadCoveragePlan, saveWorkflow, validateCatalogFiles, ROOT } from '../../core/src/index.js';
 import { approveWorkflow, cancelRun, diagnoseRun, discoverApp, previewWorkflow, proposeRepair, pruneArtifacts, readManifest, runTests, validateDiscoveredTests, validateWorkflow } from '../../runner/src/index.js';
 
 function parseArgs(argv: string[]): {positionals: string[]; flags: Record<string, string | boolean>} {
@@ -14,7 +14,7 @@ function parseArgs(argv: string[]): {positionals: string[]; flags: Record<string
     if (!arg.startsWith('--')) { positionals.push(arg); continue; }
     const key = arg.slice(2);
     if (!/^[a-z][a-z-]*$/.test(key) || key in flags) throw new Error(`Invalid or duplicate flag ${arg}`);
-    if (['headed', 'failed', 'apply', 'yes', 'reviewed'].includes(key)) flags[key] = true;
+    if (['headed', 'failed', 'apply', 'yes', 'reviewed', 'save'].includes(key)) flags[key] = true;
     else {
       const value = argv[++i];
       if (!value || value.startsWith('--')) throw new Error(`Missing value for ${arg}`);
@@ -152,6 +152,11 @@ async function main(): Promise<void> {
     const draft = await saveWorkflow(JSON.parse(await readFile(required(flags, 'file'), 'utf8')));
     console.log(`Saved typed draft ${draft.appId}/${draft.id}`); return;
   }
+  if (command === 'workflow' && subcommand === 'convert') {
+    const draft = await convertImportedRecording(required(flags, 'draft'), {appId: required(flags, 'app'), environment: required(flags, 'env'), id: required(flags, 'id'), title: required(flags, 'title'), suite: required(flags, 'suite'), tags: required(flags, 'tags').split(',')});
+    if (flags.save === true) await saveWorkflow(draft);
+    console.log(JSON.stringify({draft, saved: flags.save === true}, null, 2)); return;
+  }
   if (command === 'workflow' && subcommand === 'preview') {
     console.log(JSON.stringify(await previewWorkflow(required(flags, 'app'), required(flags, 'id')), null, 2)); return;
   }
@@ -171,6 +176,6 @@ async function main(): Promise<void> {
     console.log(JSON.stringify({mode: apply ? 'deleted' : 'dry-run', appId: value(flags, 'app') ?? 'all', days, count: candidates.length, candidates}, null, 2));
     return;
   }
-  throw new Error('Usage: qa app list|add|validate; catalog validate --app ID; list --app ID; discover|plan --app ID; run --app ID --env ENV [--suite NAME] [--tag @tag] [--role ROLE] [--test ID] [--project api|chromium] [--headed] [--workers N]; rerun --app ID --run UUID [--failed]; report|diagnose --app ID --run UUID; workflow save --file JSON | preview|validate --app ID --id CASE | approve --app ID --id CASE --fingerprint SHA --reviewed');
+  throw new Error('Usage: qa app list|add|validate; catalog validate --app ID; list --app ID; discover|plan --app ID; run --app ID --env ENV [--suite NAME] [--tag @tag] [--role ROLE] [--test ID] [--project api|chromium] [--headed] [--workers N]; rerun --app ID --run UUID [--failed]; report|diagnose --app ID --run UUID; workflow convert --app ID --env ENV --draft FILE --id CASE --title TITLE --suite NAME --tags @tag,@tag [--save] | save --file JSON | preview|validate --app ID --id CASE | approve --app ID --id CASE --fingerprint SHA --reviewed');
 }
 main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 2; });

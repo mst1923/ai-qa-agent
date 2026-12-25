@@ -1,0 +1,32 @@
+{
+  "appId": "demo-alpha",
+  "environment": "local",
+  "id": "ALPHA-UI-003",
+  "title": "Create a recorded task",
+  "suite": "regression",
+  "tags": [
+    "@regression",
+    "@feature-tasks"
+  ],
+  "steps": [
+    {
+      "kind": "goto",
+      "path": "/"
+    },
+    {
+      "kind": "fill",
+      "name": "Title",
+      "value": "Synthetic draft item"
+    },
+    {
+      "kind": "click",
+      "role": "button",
+      "name": "Add item"
+    },
+    {
+      "kind": "assertVisible",
+      "role": "listitem",
+      "name": "Synthetic draft item"
+    }
+  ]
+}

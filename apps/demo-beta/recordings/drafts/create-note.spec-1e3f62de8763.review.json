@@ -1,0 +1,12 @@
+{
+  "source": "create-note.spec.ts",
+  "fingerprint": "1e3f62de8763",
+  "actions": [
+    "page.goto",
+    "page.getByRole('textbox', {name: 'Title'}).fill",
+    "page.getByRole('button', {name: 'Add item'}).click"
+  ],
+  "assertionCount": 1,
+  "status": "untrusted-draft",
+  "next": "Review assertions, data, locators, scope and diff before catalog promotion"
+}

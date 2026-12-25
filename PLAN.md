@@ -20,13 +20,13 @@ Status: accepted with a local browser download limitation; verification recorded
 
 ## M2 — auth, API, interaction
 
-Status: local controlled flows pass; headed codegen and manual capture remain unverified.
+Status: local controlled flows pass. The operator reported headed codegen and manual authentication capture verified on an interactive Windows desktop; the session artifacts were not retained in this repository.
 
 Controlled OIDC test IdP, approved manual session path, negative auth and provisioning, API state/schema, UI drag-to-drop, codegen import and secret rejection. Headed recording is conditional on a display.
 
 ## M3 — Codex planning and review
 
-Status: bounded discovery, plans, diagnosis, deterministic evals and reviewed typed draft promotion pass on local demos. Actual autonomous agent-behavior evaluation and general codegen-to-typed conversion remain open.
+Status: bounded discovery, plans, diagnosis, deterministic evals and reviewed typed draft promotion pass on local demos. Strict codegen-to-typed conversion passes on both demo recordings and the dashboard review flow. The opt-in role-based Codex evaluation harness and graders are implemented; live model execution is blocked until this machine's Codex CLI is logged in. Native generated Playwright agent MCP behavior remains unverified.
 
 Bounded discovery, grounded coverage matrix, draft promotion, diagnosis and repair proposal, agent evals with injected fault and prompt injection.
 
@@ -63,3 +63,6 @@ Windows CI, fresh-copy checks, cancellation, retention/redaction, migration/back
 - First Windows Actions run for commit `03399c5` reached unit tests and failed because the retention fixture tried to create a child of the ignored `.qa-artifacts` directory before creating its parent on a fresh checkout. The fixture now creates its parent. `npm run verify:fresh` passed again from an independent copy; a new Actions run will verify the correction remotely.
 - Windows Actions run [#2](https://github.com/mst1923/ai-qa-agent/actions/runs/51668738609) for `b4bb3fe` passed install, lint, typecheck, 14 unit tests, dashboard build, bundled Chromium installation, both catalogs, alpha UI/API, beta UI, seeded-fault evaluation, dashboard browser tests, and restricted evidence upload. The artifact `qa-windows-evidence` was retained for seven days. The production push policy now includes both regression suites; local alpha 5/5 and beta 2/2 passed before publication.
 - Windows Actions run [#3](https://github.com/mst1923/ai-qa-agent/actions/runs/51669395611) for `c7f2b83` passed every standard step plus alpha and beta full regression and dashboard browser tests. The restricted `qa-windows-evidence` artifact uploaded successfully with seven-day retention.
+- 2026-12-25 M2 operator report: headed Playwright codegen interaction and manual authentication capture completed correctly on an interactive Windows desktop. This is operator-reported verification; no sensitive recording or auth state was committed.
+- 2026-12-25 M3 continuation: a strict TypeScript AST converter now maps scoped literal navigation, textbox fill, button/link click and visible heading/listitem/status assertions to typed workflow steps. It checks imported draft location and fingerprint, rejects unsupported code and leaves the result in draft state. Alpha and beta imported recordings converted and passed isolated Playwright validation. The alpha converted assertion failed under `drop-item` and passed again with the fault removed. Unit tests passed 20/20, dashboard browser tests passed 3/3 including conversion, approval and accepted execution. The role-based model evaluation harness checks two grounded planners, two generated workflows and a healer against actual Playwright runs, the seeded fault and protected file hashes. `npm run eval:agents` stopped before the first role because Codex CLI reported `Not logged in`; no model result is claimed.
+- Final local pre-publication checks for this continuation: lint, typecheck, unit 20/20, both catalog collections, dashboard browser tests 3/3, deterministic `npm run eval`, alpha regression 5/5 and beta regression 2/2 passed with the installed Chrome channel.

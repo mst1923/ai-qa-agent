@@ -158,6 +158,22 @@
       "data": "Synthetic workflow title",
       "status": "covered",
       "provenance": "requirements/demo.md ALPHA-REQ-1; structured recording draft"
+    },
+    {
+      "id": "ALPHA-UI-003",
+      "feature": "tasks",
+      "requirement": "ALPHA-REQ-1",
+      "role": "guest",
+      "risk": "Generated recording omits visible persistence check",
+      "severity": "medium",
+      "layer": "ui",
+      "scenario": "Create a task from a converted recording",
+      "preconditions": ["Local demo running"],
+      "steps": ["Open tasks", "Enter a synthetic title", "Submit"],
+      "expected": ["The submitted task is visible in the list"],
+      "data": "Synthetic recorded task title",
+      "status": "proposed",
+      "provenance": "requirements/demo.md ALPHA-REQ-1; agent evaluation and recording conversion"
     }
   ]
 }

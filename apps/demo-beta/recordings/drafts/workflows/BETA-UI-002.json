@@ -1,0 +1,32 @@
+{
+  "appId": "demo-beta",
+  "environment": "local",
+  "id": "BETA-UI-002",
+  "title": "Create a recorded note",
+  "suite": "regression",
+  "tags": [
+    "@regression",
+    "@feature-notes"
+  ],
+  "steps": [
+    {
+      "kind": "goto",
+      "path": "/"
+    },
+    {
+      "kind": "fill",
+      "name": "Title",
+      "value": "Synthetic draft note"
+    },
+    {
+      "kind": "click",
+      "role": "button",
+      "name": "Add item"
+    },
+    {
+      "kind": "assertVisible",
+      "role": "listitem",
+      "name": "Synthetic draft note"
+    }
+  ]
+}

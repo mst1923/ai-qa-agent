@@ -4,7 +4,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { mkdir, readFile, readdir, realpath, rename, stat, writeFile } from 'node:fs/promises';
 import { extname, join, relative, resolve, sep } from 'node:path';
 import { z } from 'zod';
-import { appDir, catalogSchema, createApp, importRecording, loadApp, loadCatalog, loadCoveragePlan, loadWorkflow, saveWorkflow, selectCases, ROOT } from '../../core/src/index.js';
+import { appDir, catalogSchema, convertImportedRecording, createApp, importRecording, loadApp, loadCatalog, loadCoveragePlan, loadWorkflow, saveWorkflow, selectCases, ROOT } from '../../core/src/index.js';
 import { approveWorkflow, cancelRun, diagnoseRun, discoverApp, previewWorkflow, readManifest, runTests, validateWorkflow } from '../../runner/src/index.js';
 
 const port = 4173; const localOrigin = `http://127.0.0.1:${port}`;
@@ -103,6 +103,11 @@ createServer(async (req, res) => {
     }
     if (url.pathname === '/api/discover' && req.method === 'POST') { const input = z.object({appId: z.string(), environment: z.string()}).strict().parse(await body(req)); return json(res, 200, await discoverApp(input.appId, input.environment)); }
     if (url.pathname === '/api/import' && req.method === 'POST') { const input = importInput.parse(await body(req)); return json(res, 200, await importRecording(input.appId, input.environment, input.file)); }
+    if (url.pathname === '/api/workflow/convert' && req.method === 'POST') {
+      const input = z.object({appId: z.string(), environment: z.string(), draft: z.string(), id: z.string(), title: z.string(), suite: z.string(), tags: z.array(z.string())}).strict().parse(await body(req));
+      const {draft, ...metadata} = input;
+      return json(res, 200, await convertImportedRecording(draft, metadata));
+    }
     if (url.pathname === '/api/workflow' && req.method === 'POST') return json(res, 200, await saveWorkflow(await body(req)));
     if (url.pathname === '/api/workflow/validate' && req.method === 'POST') {
       const input = z.object({appId: z.string(), id: z.string()}).strict().parse(await body(req));

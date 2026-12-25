@@ -52,7 +52,8 @@ test('review a structured workflow, approve it and run the accepted test', async
   const catalogPath = resolve(app, 'catalog/catalog.json'); const planPath = resolve(app, 'plans/coverage.json');
   const specPath = resolve(app, 'tests/e2e/generated/beta-ui-002.spec.ts');
   const draftPath = resolve(app, 'recordings/drafts/workflows/BETA-UI-002.json');
-  const originalCatalog = await readFile(catalogPath); const originalPlan = await readFile(planPath);
+  const importedPath = resolve(app, 'recordings/drafts/create-note.spec-1e3f62de8763.ts');
+  const originalCatalog = await readFile(catalogPath); const originalPlan = await readFile(planPath); const originalDraft = await readFile(draftPath);
   try {
     await page.goto('/');
     await page.getByRole('combobox', {name: 'Application'}).selectOption('demo-beta');
@@ -60,12 +61,16 @@ test('review a structured workflow, approve it and run the accepted test', async
     await expect(page.getByRole('combobox', {name: 'Coverage ID'})).toHaveValue('BETA-UI-002');
     await page.getByRole('textbox', {name: 'Test title'}).fill('Create a note from a reviewed structured workflow');
     await page.getByRole('textbox', {name: 'Tags, separated by spaces'}).fill('@regression @feature-notes');
+    await page.getByRole('textbox', {name: 'Imported recording draft path'}).fill(importedPath);
+    await page.getByRole('button', {name: 'Convert imported recording to steps'}).click();
+    await expect(page.getByRole('status').filter({hasText: 'Converting recording complete'})).toBeVisible();
+    await expect(page.getByRole('textbox', {name: 'Value'})).toHaveValue('Synthetic draft note');
     await page.getByRole('button', {name: 'Move step 4 up'}).click();
     await page.getByRole('button', {name: 'Move step 3 down'}).click();
     await page.getByRole('button', {name: 'Save draft'}).click();
     await expect(page.getByRole('status').filter({hasText: 'Saving draft complete'})).toBeVisible();
     await page.getByRole('button', {name: 'Preview TypeScript'}).click();
-    await expect(page.locator('.workflow-preview pre')).toContainText('Synthetic workflow item');
+    await expect(page.locator('.workflow-preview pre')).toContainText('Synthetic draft note');
     await page.getByRole('button', {name: 'Validate draft'}).click();
     await expect(page.getByRole('status').filter({hasText: 'Validation: passed'})).toBeVisible();
     await page.getByRole('checkbox', {name: 'I reviewed this exact TypeScript preview'}).check();
@@ -80,6 +85,6 @@ test('review a structured workflow, approve it and run the accepted test', async
     await expect(page.getByText('Failed IDs: None')).toBeVisible();
   } finally {
     await writeFile(catalogPath, originalCatalog); await writeFile(planPath, originalPlan);
-    await rm(specPath, {force: true}); await rm(draftPath, {force: true});
+    await rm(specPath, {force: true}); await writeFile(draftPath, originalDraft);
   }
 });

@@ -5,3 +5,4 @@ export * from './recording.js';
 export * from './plan.js';
 export * from './create-app.js';
 export * from './workflow.js';
+export * from './convert-recording.js';

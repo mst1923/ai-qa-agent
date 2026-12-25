@@ -22,6 +22,7 @@ const newStep = (kind: Step['kind']): Step => {
 export function WorkflowPanel({appId, environment, csrf, suites, proposedIds, onApproved}: Props) {
   const [id, setId] = useState(''); const [title, setTitle] = useState(''); const [suite, setSuite] = useState('regression');
   const [tags, setTags] = useState('@regression @feature-tasks'); const [steps, setSteps] = useState<Step[]>(defaultSteps);
+  const [recordingDraft, setRecordingDraft] = useState('');
   const [kind, setKind] = useState<Step['kind']>('assertVisible'); const [dragged, setDragged] = useState<number | null>(null);
   const [removed, setRemoved] = useState<{step: Step; index: number} | null>(null);
   const [saved, setSaved] = useState(false); const [preview, setPreview] = useState<Preview | null>(null);
@@ -60,6 +61,11 @@ export function WorkflowPanel({appId, environment, csrf, suites, proposedIds, on
       <label>Suite<select value={suite} onChange={event => {setSuite(event.target.value); invalidate();}}>{suites.map(item => <option key={item}>{item}</option>)}</select></label>
       <label>Tags, separated by spaces<input value={tags} onChange={event => {setTags(event.target.value); invalidate();}} /></label>
     </div>
+    <div className="workflow-fields"><label>Imported recording draft path<input value={recordingDraft} onChange={event => setRecordingDraft(event.target.value)} placeholder="apps/demo-beta/recordings/drafts/example-abc123.spec.ts" /></label></div>
+    <div className="actions"><button className="secondary" disabled={busy || !recordingDraft || !id || !title} onClick={() => action('Converting recording', async () => {
+      const converted = await request<Draft>('/api/workflow/convert', 'POST', {...draft, draft: recordingDraft, steps: undefined});
+      setSteps(converted.steps); setSaved(false); setPreview(null); setValidation(null); setReviewed(false);
+    })}>Convert imported recording to steps</button></div>
     <h3>Steps</h3><p>Drag to reorder, or use the Move buttons. Removing a step can be undone until the next removal.</p>
     <ol className="workflow-steps">{steps.map((step, index) => <li key={`${index}-${step.kind}`} draggable onDragStart={() => setDragged(index)} onDragEnd={() => setDragged(null)} onDragOver={event => event.preventDefault()} onDrop={() => drop(index)}>
       <div className="workflow-step-head"><strong>{index + 1}. {step.kind}</strong><div className="actions"><button className="small secondary" aria-label={`Move step ${index + 1} up`} onClick={() => move(index, -1)}>↑</button><button className="small secondary" aria-label={`Move step ${index + 1} down`} onClick={() => move(index, 1)}>↓</button><button className="small secondary" aria-label={`Remove step ${index + 1}`} onClick={() => {setRemoved({step, index}); setSteps(current => current.filter((_, i) => i !== index)); invalidate();}}>Remove</button></div></div>

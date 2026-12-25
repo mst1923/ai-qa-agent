@@ -19,6 +19,7 @@
     "dashboard": "npm run dashboard:build && npm run dashboard:serve",
     "dashboard:test": "tsx evals/dashboard-ci.ts",
     "eval": "tsx evals/regression.ts",
+    "eval:agents": "tsx evals/agent-behavior.ts",
     "evidence:export": "tsx evals/export-evidence.ts",
     "verify:fresh": "tsx evals/fresh-copy.ts"
   },
