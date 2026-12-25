@@ -1,5 +1,6 @@
 import {describe, expect, it} from 'vitest';
-import {readFile} from 'node:fs/promises';
+import {readFile, rm, writeFile} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {convertImportedRecording, convertRecordingSource} from './convert-recording.js';
 import {ROOT} from './registry.js';
@@ -32,5 +33,16 @@ describe('recording to typed workflow', () => {
     expect((await convertImportedRecording(imported, alpha)).steps).toHaveLength(4);
     await expect(convertImportedRecording(join(ROOT, 'apps/demo-alpha/recordings/sanitized/create-item.spec.ts'), alpha)).rejects.toThrow('Select an imported draft');
     await expect(convertImportedRecording(imported, beta)).rejects.toThrow('Select an imported draft');
+  });
+  it('accepts a clean checkout that changed only line endings', async () => {
+    const root = join(ROOT, 'apps/demo-alpha/recordings/drafts');
+    const source = (await readFile(join(root, 'create-item.spec-ece8d2fc632f.ts'), 'utf8')).replace(/\r?\n/g, '\r\n');
+    const name = `portable-${randomUUID()}-ece8d2fc632f`;
+    const draft = join(root, `${name}.ts`); const review = join(root, `${name}.review.json`);
+    try {
+      await writeFile(draft, source, {flag: 'wx'});
+      await writeFile(review, JSON.stringify({status: 'untrusted-draft', fingerprint: 'ece8d2fc632f'}), {flag: 'wx'});
+      expect((await convertImportedRecording(draft, alpha)).steps).toHaveLength(4);
+    } finally {await rm(draft, {force: true}); await rm(review, {force: true});}
   });
 });

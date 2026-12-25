@@ -94,7 +94,7 @@ export async function convertImportedRecording(draftPath: string, metadata: Meta
   const path = await realpath(draftPath); const rel = relative(root, path);
   if (!rel || rel.startsWith(`..${sep}`) || rel === '..' || rel.startsWith(sep) || rel.includes(sep) || !/^[-a-zA-Z0-9.]+\.ts$/.test(basename(path))) throw new Error('Select an imported draft from this app');
   const source = await readFile(path, 'utf8');
-  const fingerprint = createHash('sha256').update(source).digest('hex').slice(0, 12);
+  const fingerprint = createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
   const review = JSON.parse(await readFile(join(root, `${basename(path, '.ts')}.review.json`), 'utf8')) as {fingerprint?: unknown; status?: unknown};
   if (review.status !== 'untrusted-draft' || review.fingerprint !== fingerprint || !basename(path, '.ts').endsWith(`-${fingerprint}`)) throw new Error('Imported draft integrity check failed');
   const result = convertRecordingSource(source, new URL(env.baseURL).origin, metadata);

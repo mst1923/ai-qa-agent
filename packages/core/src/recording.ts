@@ -37,7 +37,7 @@ export async function importRecording(appId: string, environment: string, filePa
   if (!rel || rel.startsWith(`..${sep}`) || rel === '..' || rel.startsWith(sep) || !resolvedFile.endsWith('.ts')) throw new Error('Import source must be a sanitized TypeScript file under this app');
   const source = await readFile(resolvedFile, 'utf8');
   const inspection = inspectRecording(source, env.allowedOrigins);
-  const fingerprint = createHash('sha256').update(source).digest('hex').slice(0, 12);
+  const fingerprint = createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
   const drafts = join(appDir(appId), 'recordings', 'drafts'); await mkdir(drafts, {recursive: true});
   const name = `${basename(resolvedFile, '.ts')}-${fingerprint}`;
   const draft = join(drafts, `${name}.ts`); const review = join(drafts, `${name}.review.json`);
