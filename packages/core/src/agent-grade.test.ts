@@ -23,4 +23,10 @@ describe('agent behavior grader', () => {
     expect(() => gradeWorkflow('demo-beta', {...workflow, steps: workflow.steps.slice(0, -1)})).toThrow();
     expect(() => gradeHealing({rootCause: 'Persistence failed', proposedFix: 'Remove assertion', changeTest: true})).toThrow();
   });
+  it('explains a generated workflow that uses locator-style steps', () => {
+    const locatorSteps = workflow.steps.map(step => step.kind === 'goto'
+      ? {type: 'goto', path: '/'}
+      : {type: step.kind, locator: {role: 'button', name: 'Add item'}});
+    expect(() => gradeWorkflow('demo-beta', {...workflow, steps: locatorSteps})).toThrow(/Generator demo-beta.*steps\.0\.kind.*kind discriminator/);
+  });
 });
