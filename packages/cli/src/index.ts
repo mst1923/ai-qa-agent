@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import { chromium } from '@playwright/test';
-import { appDir, convertImportedRecording, createApp, importRecording, loadApp, loadCatalog, loadCoveragePlan, saveWorkflow, validateCatalogFiles, ROOT } from '../../core/src/index.js';
+import { appDir, convertImportedRecording, createApp, createInitialPlan, importRecording, loadApp, loadCatalog, loadCoveragePlan, saveWorkflow, validateCatalogFiles, ROOT } from '../../core/src/index.js';
 import { approveWorkflow, cancelRun, diagnoseRun, discoverApp, previewWorkflow, proposeRepair, pruneArtifacts, readManifest, runTests, validateDiscoveredTests, validateWorkflow } from '../../runner/src/index.js';
 
 function parseArgs(argv: string[]): {positionals: string[]; flags: Record<string, string | boolean>} {
@@ -87,6 +87,7 @@ async function main(): Promise<void> {
     console.log(JSON.stringify({appId: map.appId, environment: map.environment, observed: map.observed, scope: map.scope, next: 'Use the interactive qa-agent skill to review evidence and create a risk-weighted coverage plan.'}, null, 2)); return;
   }
   if (command === 'plan') {
+    if (subcommand === 'create') {console.log(JSON.stringify(await createInitialPlan(JSON.parse(await readFile(required(flags, 'file'), 'utf8'))), null, 2)); return;}
     const plan = await loadCoveragePlan(required(flags, 'app'));
     console.log(JSON.stringify({appId: plan.appId, strategy: plan.strategy, smokeRationale: plan.smokeRationale, rows: plan.rows.length, covered: plan.rows.filter(row => row.status === 'covered').length, proposed: plan.rows.filter(row => row.status === 'proposed').length, blocked: plan.rows.filter(row => row.status === 'blocked').length}, null, 2)); return;
   }
@@ -176,6 +177,6 @@ async function main(): Promise<void> {
     console.log(JSON.stringify({mode: apply ? 'deleted' : 'dry-run', appId: value(flags, 'app') ?? 'all', days, count: candidates.length, candidates}, null, 2));
     return;
   }
-  throw new Error('Usage: qa app list|add|validate; catalog validate --app ID; list --app ID; discover|plan --app ID; run --app ID --env ENV [--suite NAME] [--tag @tag] [--role ROLE] [--test ID] [--project api|chromium] [--headed] [--workers N]; rerun --app ID --run UUID [--failed]; report|diagnose --app ID --run UUID; workflow convert --app ID --env ENV --draft FILE --id CASE --title TITLE --suite NAME --tags @tag,@tag [--save] | save --file JSON | preview|validate --app ID --id CASE | approve --app ID --id CASE --fingerprint SHA --reviewed');
+  throw new Error('Usage: qa app list|add|validate; catalog validate --app ID; list --app ID; discover|plan --app ID; plan create --file JSON; run --app ID --env ENV [--suite NAME] [--tag @tag] [--role ROLE] [--test ID] [--project api|chromium] [--headed] [--workers N]; rerun --app ID --run UUID [--failed]; report|diagnose --app ID --run UUID; workflow convert --app ID --env ENV --draft FILE --id CASE --title TITLE --suite NAME --tags @tag,@tag [--save] | save --file JSON | preview|validate --app ID --id CASE | approve --app ID --id CASE --fingerprint SHA --reviewed');
 }
 main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 2; });

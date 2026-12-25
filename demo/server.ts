@@ -3,7 +3,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 const app = process.argv[process.argv.indexOf('--app') + 1] ?? '';
-const profiles = { 'demo-alpha': {port: 4101, name: 'Alpha Tasks'}, 'demo-beta': {port: 4102, name: 'Beta Notes'} } as const;
+const profiles = { 'demo-alpha': {port: 4101, name: 'Alpha Tasks'}, 'demo-beta': {port: 4102, name: 'Beta Notes'}, 'demo-gamma': {port: 4103, name: 'Gamma Journal'} } as const;
 if (!(app in profiles)) throw new Error('Unknown demo app');
 const profile = profiles[app as keyof typeof profiles];
 const items = new Map<string, {id: string; title: string}>();

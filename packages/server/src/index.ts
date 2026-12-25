@@ -4,7 +4,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { mkdir, readFile, readdir, realpath, rename, stat, writeFile } from 'node:fs/promises';
 import { extname, join, relative, resolve, sep } from 'node:path';
 import { z } from 'zod';
-import { appDir, catalogSchema, convertImportedRecording, createApp, importRecording, loadApp, loadCatalog, loadCoveragePlan, loadWorkflow, saveWorkflow, selectCases, ROOT } from '../../core/src/index.js';
+import { appDir, catalogSchema, convertImportedRecording, createApp, createInitialPlan, importRecording, loadApp, loadCatalog, loadCoveragePlan, loadWorkflow, saveWorkflow, selectCases, ROOT } from '../../core/src/index.js';
 import { approveWorkflow, cancelRun, diagnoseRun, discoverApp, previewWorkflow, readManifest, runTests, validateWorkflow } from '../../runner/src/index.js';
 
 const port = 4173; const localOrigin = `http://127.0.0.1:${port}`;
@@ -73,6 +73,7 @@ createServer(async (req, res) => {
       const config = await createApp(await body(req));
       return json(res, 201, {id: config.id});
     }
+    if (url.pathname === '/api/plan' && req.method === 'POST') return json(res, 201, await createInitialPlan(await body(req)));
     if (url.pathname === '/api/suite' && req.method === 'POST') {
       const input = suiteInput.parse(await body(req)); await loadApp(input.appId);
       const catalog = await loadCatalog(input.appId); const previous = catalog.suites[input.suite];

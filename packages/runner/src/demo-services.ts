@@ -14,7 +14,9 @@ async function waitHealth(child: ChildProcess, url: string, field: string, expec
   throw new Error(`${field} service did not become ready`);
 }
 export async function startDemoServices(appId: string, environment: string, baseURL: string): Promise<() => void> {
-  if (!['demo-alpha', 'demo-beta'].includes(appId) || environment !== 'local') return () => {};
+  const origins: Record<string, string> = {'demo-alpha': 'http://127.0.0.1:4101', 'demo-beta': 'http://127.0.0.1:4102', 'demo-gamma': 'http://127.0.0.1:4103'};
+  if (!Object.hasOwn(origins, appId) || environment !== 'local') return () => {};
+  if (new URL(baseURL).origin !== origins[appId]) throw new Error('Controlled demo origin does not match the registered fixture');
   let idp: ChildProcess | undefined; let server: ChildProcess | undefined;
   try {
     if (appId === 'demo-alpha') {

@@ -13,7 +13,7 @@ export function externalConfig(appId: string) {
     testDir: join(appDir(appId), 'tests'), timeout: 30_000, retries: 0,
     use: {trace: 'retain-on-failure', screenshot: 'only-on-failure'},
     projects: [
-      ...app.browsers.map(browser => ({name: browser, testMatch: '**/e2e/**/*.spec.ts', use: {...devices['Desktop Chrome'], browserName: browser, baseURL: env.baseURL}})),
+      ...app.browsers.map(browser => ({name: browser, testMatch: '**/e2e/**/*.spec.ts', use: {...devices['Desktop Chrome'], browserName: browser, baseURL: env.baseURL, channel: browser === 'chromium' && process.env.QA_BROWSER_CHANNEL === 'chrome' ? 'chrome' : undefined}})),
       {name: 'api', testMatch: '**/api/**/*.spec.ts', use: {baseURL: env.apiBaseURL}}
     ]
   });

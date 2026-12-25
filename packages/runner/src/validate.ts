@@ -5,7 +5,9 @@ import { appDir, loadCatalog, ROOT } from '../../core/src/index.js';
 type ListedReport = {suites?: {specs?: {title: string; file: string; tags: string[]; tests: {projectName: string}[]}[]}[]};
 export async function validateDiscoveredTests(appId: string, environment: string): Promise<number> {
   const catalog = await loadCatalog(appId);
-  const child = spawn(process.execPath, [join(ROOT, 'node_modules', '@playwright', 'test', 'cli.js'), 'test', '--config', join(appDir(appId), 'playwright.config.ts'), '--list', '--reporter=json'], {cwd: ROOT, env: {...process.env, QA_APP_ID: appId, QA_ENV: environment}, stdio: ['ignore', 'pipe', 'pipe']});
+  const env: NodeJS.ProcessEnv = {...process.env, QA_APP_ID: appId, QA_ENV: environment};
+  delete env.PLAYWRIGHT_JSON_OUTPUT_FILE;
+  const child = spawn(process.execPath, [join(ROOT, 'node_modules', '@playwright', 'test', 'cli.js'), 'test', '--config', join(appDir(appId), 'playwright.config.ts'), '--list', '--reporter=json'], {cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe']});
   let stdout = ''; let stderr = '';
   child.stdout.on('data', chunk => {stdout += String(chunk);}); child.stderr.on('data', chunk => {stderr += String(chunk);});
   const code = await new Promise<number>(resolve => child.on('exit', exit => resolve(exit ?? 1)));

@@ -21,7 +21,7 @@ export async function previewWorkflow(appId: string, id: string): Promise<{finge
 }
 export async function validateWorkflow(appId: string, id: string): Promise<Validation> {
   const draft = await loadWorkflow(appId, id); await validateWorkflowContext(draft);
-  if (!['demo-alpha', 'demo-beta'].includes(appId) || draft.environment !== 'local') throw new Error('Automated draft validation currently supports only controlled local demo apps');
+  if (!['demo-alpha', 'demo-beta', 'demo-gamma'].includes(appId) || draft.environment !== 'local') throw new Error('Automated draft validation currently supports only controlled local demo apps');
   const release = await acquireAppLock(appId);
   try {
   const app = await loadApp(appId); const env = app.environments[draft.environment]!;

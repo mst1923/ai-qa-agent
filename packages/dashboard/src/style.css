@@ -79,7 +79,8 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;c
 .facts strong{font-size:16px}
 .form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
 .form-grid label:nth-child(3){grid-column:span 1}
-.form-grid input{width:100%}
+.form-grid input,.form-grid textarea,.form-grid select{width:100%}
+.form-grid textarea{min-height:84px;resize:vertical}
 .check{flex-direction:row;align-items:center;grid-column:span 2}
 .check input{min-width:0}
 .command{display:block;background:#f1f5ef;padding:13px;border-radius:8px;overflow:auto}
