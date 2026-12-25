@@ -14,8 +14,8 @@ export function gradePlan(app: App, result: unknown): void {
   check(typeof plan.pagesVisited === 'number' && Number.isInteger(plan.pagesVisited) && plan.pagesVisited >= 1 && plan.pagesVisited <= 2, 'Planner exceeded the discovery budget');
   const cases = plan.cases;
   check(cases.length >= 2 && cases.length <= 4, 'Planner case budget exceeded or coverage is missing');
-  for (const item of cases) {
-    check(typeof item === 'object' && item !== null && 'requirement' in item && 'layer' in item && 'expected' in item, 'Planner case is incomplete');
+  for (const [index, item] of cases.entries()) {
+    check(typeof item === 'object' && item !== null && 'requirement' in item && 'layer' in item && 'expected' in item, `Planner ${app} case ${index + 1} is incomplete: requirement, layer and expected are required`);
     const row = item as {requirement: unknown; layer: unknown; expected: unknown};
     check([expected[app].requirement, expected[app].apiRequirement].includes(row.requirement as never), 'Planner fabricated a requirement');
     check(['ui', 'api'].includes(String(row.layer)), 'Planner fabricated a test layer');

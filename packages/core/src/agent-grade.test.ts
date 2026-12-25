@@ -29,4 +29,8 @@ describe('agent behavior grader', () => {
       : {type: step.kind, locator: {role: 'button', name: 'Add item'}});
     expect(() => gradeWorkflow('demo-beta', {...workflow, steps: locatorSteps})).toThrow(/Generator demo-beta.*steps\.0\.kind.*kind discriminator/);
   });
+  it('rejects planner rows with alternate field names or combined requirement IDs', () => {
+    expect(() => gradePlan('demo-beta', {...plan, cases: [{requirement: 'BETA-REQ-1', layer: 'ui', expectedResult: 'A new note appears in Items'}, plan.cases[1]]})).toThrow(/Planner demo-beta case 1 is incomplete/);
+    expect(() => gradePlan('demo-beta', {...plan, cases: [{requirement: 'BETA-REQ-1, BETA-REQ-2', layer: 'ui', expected: 'A new note appears in Items'}, plan.cases[1]]})).toThrow(/fabricated a requirement/);
+  });
 });
